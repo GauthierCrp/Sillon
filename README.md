@@ -11,9 +11,7 @@
 
 Marre des fichiers Excel poussiéreux ou des étagères où l'on ne retrouve jamais rien ? **Sillon** est votre nouveau compagnon de route pour gérer votre audiothèque. Que vous soyez un collectionneur compulsif de vinyles colorés ou un puriste du pressage original, Sillon vous permet de cataloguer, visualiser et chérir votre musique avec une interface moderne, fluide et un brin rétro.
 
-<img width="1841" height="989" alt="image" src="https://github.com/user-attachments/assets/0670c6cb-78aa-4723-a21a-ab58615eeec3" />
-<img width="1841" height="989" alt="image" src="https://github.com/user-attachments/assets/cfebcb15-b015-41c4-8967-776baadbb072" />
-
+<img width="1900" height="979" alt="image" src="https://github.com/user-attachments/assets/5e11f708-df18-40a9-8136-a5b7dc6b3533" />
 
 ---
 
