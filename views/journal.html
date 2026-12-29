@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sillon">
+  <link rel="icon" href="/dark_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <title>Journal d’écoute · Sillon</title>
+  <script src="/js/journal.js" defer></script>
+</head>
+<body data-page="journal">
+  <header id="topbar"></header>
+  <main class="page">
+    <div class="page-header"><div><h1>Journal d’écoute</h1><p>Ce que vous avez mis sur la platine, et ce qui prend la poussière.</p></div>
+      <div class="page-actions"><a class="btn" href="/inventory" data-icon="disc">Choisir un disque</a></div></div>
+    <section class="stat-tiles">
+      <div class="stat-tile"><div class="label">Ce mois-ci</div><div class="value" id="j-month">–</div><div class="sub">écoutes</div></div>
+      <div class="stat-tile"><div class="label">Au total</div><div class="value" id="j-total">–</div><div class="sub">écoutes enregistrées</div></div>
+      <div class="stat-tile"><div class="label">Disques écoutés</div><div class="value" id="j-distinct">–</div><div class="sub">au moins une fois</div></div>
+      <div class="stat-tile"><div class="label">Jamais écoutés</div><div class="value" id="j-never">–</div><div class="sub">à ressortir</div></div>
+    </section>
+    <div class="section-head"><h2>Ressortir un disque oublié</h2><button class="btn btn-sm" type="button" id="re-shuffle" data-icon="shuffle">Autres idées</button></div>
+    <div class="rediscover" id="rediscover"></div>
+    <div class="grid-2 mt" id="journal-grid">
+      <section class="card"><div class="card-header"><h2 data-icon="headphones">Historique</h2></div><div class="history" id="history"></div></section>
+      <section class="card"><div class="card-header"><h2 data-icon="chart">Les plus écoutés</h2></div><ol class="rank-list" id="top-played"></ol></section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,369 +1,52 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Sillon">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#380d38">
-    <title>Sillon</title>
-    <style>
-        :root {
-            --primary: #2c3e50;
-            --accent: #e74c3c;
-            --glass-bg: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.15);
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 40px 20px;
-            min-height: 100vh;
-            color: #eee;
-            background: 
-                radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-                url('background.jpg') no-repeat center center fixed;
-            background-size: 20px 20px, cover, cover;
-            display: flex;
-            justify-content: center;
-        }
-
-        .main-wrapper {
-            max-width: 1000px;
-            width: 100%;
-            display: flex;
-            font-family: Nunito;
-            flex-direction: column;
-            align-items: center;
-            gap: 40px;
-        }
-
-        header {
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 3.5em;
-            margin: 0;
-            letter-spacing: 8px;
-            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
-        }
-
-        header p {
-            color: #aaa;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-size: 0.9em;
-        }
-
-        .stats-container {
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            gap: 20px;
-            width: 100%;
-            flex-wrap: wrap;
-        }
-
-        .stat-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 20px;
-            border-radius: 15px;
-            border: 1px solid var(--glass-border);
-            min-width: 180px;
-            text-align: center;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-        }
-
-        .stat-card h3 {
-            color: #bbb;
-            font-size: 0.7em;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        .stat-card p {
-            font-size: 2.2em;
-            font-weight: bold;
-            margin: 0;
-            color: #fff;
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            width: 100%;
-        }
-
-        .menu-tile {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            height: 180px; 
-            padding: 20px;
-            box-sizing: border-box;
-            background: var(--glass-bg);
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            text-decoration: none;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .menu-tile:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-8px);
-            border-color: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-        }
-
-        .tile-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-grow: 1; 
-            width: 100%;
-        }
-
-        .tile-icon img {
-            width: 80px; /* Taille de ton logo PNG */
-            height: auto;
-            object-fit: contain;
-            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
-        }
-
-        .menu-tile span:not(.tile-icon) {
-            margin-top: 15px;      /* Espace minimum avec l'icône */
-            font-size: 16px;       /* TAILLE DU TEXTE : réglable ici */
-            font-weight: 800;      /* Très gras pour le côté luxe/moderne */
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: 2px;   /* Espacement des lettres pour le style sobre */
-            opacity: 0.7;          /* Un peu plus discret par défaut */
-            transition: 0.3s;
-        }
-
-        .menu-tile:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: translateY(-8px);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .menu-tile:hover span {
-            opacity: 1;
-            letter-spacing: 3px; /* Le texte s'étire légèrement au survol */
-        }
-
-        @media (max-width: 768px) {
-            .menu-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        .logout-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            color: #ff6b6b; /* Un rouge doux pour indiquer la sortie */
-            text-decoration: none;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 700;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            z-index: 1000; /* Pour qu'il reste au-dessus de tout */
-            margin-right: 50px;
-        }
-
-        .logout-btn:hover {
-            background: rgba(255, 60, 60, 0.2);
-            border-color: rgba(255, 107, 107, 0.5);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .logout-btn svg {
-            transition: transform 0.3s ease;
-        }
-
-        .logout-btn:hover svg {
-            transform: translateX(3px);
-        }
-        .settings-fab {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s ease;
-            z-index: 1000;
-        }
-
-        .settings-fab:hover {
-            background: rgba(208, 129, 228, 0.11); /* Couleur verte douce au survol */
-            transform: rotate(90deg) scale(1.1);
-            border-color: #abaafd;
-            color: #dbd8e0;
-        }
-
-        @media (max-width: 600px) {
-            .stats-container {
-                display: flex;
-                flex-wrap: nowrap; 
-                overflow-x: auto;
-                gap: 10px;
-                padding-bottom: 10px;
-            }
-
-            .logout-btn {
-            position: fixed;
-            top: 10px;
-            right: 5px;
-            display: flex;
-            align-items: center;
-            gap: 0px;
-            padding: 10px 10px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            color: #ff6b6b; 
-            text-decoration: none;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 200;
-            font-size: 0px;
-            transition: all 0.3s ease;
-            z-index: 1000;
-            margin-right: 8px;
-        }
-
-            .stat-card {
-                flex: 1 0 25%; /* Force les tuiles à être petites */
-                padding: 10px;
-                min-width: 80px;
-            }
-            .stat-card h3 { font-size: 0.8rem; }
-            .stat-card p { font-size: 1.1rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sillon">
+  <link rel="icon" href="/dark_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <title>Accueil · Sillon</title>
+  <script src="/js/dashboard.js" defer></script>
 </head>
-<body>
-    <a href="/logout" class="logout-btn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-        Déconnexion
-    </a>
-    <div class="main-wrapper">
-        <header>
-            <h1>SILLON</h1>
-            <p>Collection Manager</p>
-        </header>
-
-        <div class="stats-container">
-            <div class="stat-card">
-                <h3>Total Vinyles</h3>
-                <p id="total-albums">0</p>
-            </div>
-            <div class="stat-card">
-                <h3>Top Style</h3>
-                <p id="top-artist" style="font-size: 1.2em; padding-top: 10px;">Rock</p>
-            </div>
-            <div class="stat-card">
-                <h3>Wishlist</h3>
-                <p id="total-wishlist">0</p>
-            </div>
-        </div>
-
-        <nav class="menu-grid">
-            <a href="/inventory" class="menu-tile">
-                <div class="tile-icon">
-                    <img src="dark_logo.png" alt="Vinyles">
-                </div>
-                <span>Mes Vinyles</span>
-            </a>
-        
-            <a href="/wishlist" class="menu-tile">
-                <div class="tile-icon">
-                    <img src="light_logo.png" alt="Wishlist">
-                </div>
-                <span>Ma Wishlist</span>
-            </a>
-
-            <a href="/stats" class="menu-tile">
-                <div class="tile-icon">
-                    <img src="stats_logo.png" alt="Stats">
-                </div>
-                <span>Stats'</span>
-            </a>
-        </nav>
-    </div>
-
-    <script>
-        // Fonction pour charger les statistiques depuis l'API
-        async function loadStats() {
-            try {
-                const response = await fetch('/api/albums?wishlist=false');
-                const albums = await response.json();
-                
-                const wishlistResponse = await fetch('/api/albums?wishlist=true');
-                const wishlist = await wishlistResponse.json();
-
-                document.getElementById('total-albums').textContent = albums.length;
-                document.getElementById('total-wishlist').textContent = wishlist.length;
-                
-                // Calcul simple du style le plus présent
-                if(albums.length > 0) {
-                    const styles = albums.map(a => a.style).filter(s => s);
-                    if(styles.length > 0) {
-                        const topStyle = styles.sort((a,b) =>
-                            styles.filter(v => v===a).length - styles.filter(v => v===b).length
-                        ).pop();
-                        document.getElementById('top-artist').textContent = topStyle;
-                    }
-                }
-            } catch (err) {
-                console.error("Erreur stats:", err);
-            }
-        }
-
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js')
-            .then(() => console.log("Service Worker enregistré !"))
-            .catch(err => console.log("Erreur SW:", err));
-        }
-
-        window.onload = loadStats;
-    </script>
-    <a href="/settings" class="settings-fab" title="Paramètres">
-    <svg viewBox="0 0 24 24" width="24" height="24">
-        <path fill="currentColor" d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.35 19.43,11.03L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.97 19.05,5.05L16.56,6.05C16.04,5.65 15.44,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.56,5.32 7.96,5.65 7.44,6.05L4.95,5.05C4.73,4.97 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11.03C4.53,11.35 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.95C7.96,18.35 8.56,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.44,18.68 16.04,18.35 16.56,17.95L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" />
-    </svg>
-</a>
+<body data-page="home">
+  <header id="topbar"></header>
+  <main class="page">
+    <section class="hero">
+      <div class="disc spin" aria-hidden="true"></div>
+      <div><h1>SILLON</h1><p id="greeting">Votre collection, en un coup d’œil.</p></div>
+    </section>
+    <section class="stat-tiles" aria-label="Chiffres clés">
+      <div class="stat-tile"><div class="label">Vinyles</div><div class="value" id="s-total">–</div><div class="sub">dans la collection</div></div>
+      <div class="stat-tile"><div class="label">Artistes</div><div class="value" id="s-artists">–</div><div class="sub">différents</div></div>
+      <div class="stat-tile"><div class="label">Wishlist</div><div class="value" id="s-wish">–</div><div class="sub">disques recherchés</div></div>
+      <div class="stat-tile"><div class="label">Éditions colorées</div><div class="value" id="s-color">–</div><div class="sub">pressages non noirs</div></div>
+      <div class="stat-tile"><div class="label">Cote estimée</div><div class="value" id="s-value">–</div><div class="sub" id="s-value-sub">selon Discogs</div></div>
+    </section>
+    <nav class="tiles" aria-label="Accès rapides">
+      <a class="tile" href="/inventory"><span class="tile-icon" data-icon="disc"></span><h3>Ma collection</h3><p>Parcourir, rechercher et feuilleter en 3D.</p></a>
+      <a class="tile" href="/wishlist"><span class="tile-icon" data-icon="heart"></span><h3>Ma wishlist</h3><p>Les disques à dénicher en brocante.</p></a>
+      <a class="tile" href="/stats"><span class="tile-icon" data-icon="chart"></span><h3>Statistiques</h3><p>Styles, décennies, artistes, états.</p></a>
+      <a class="tile" href="/add" data-admin><span class="tile-icon" data-icon="barcode"></span><h3>Ajouter un vinyle</h3><p>Par code-barres, recherche Discogs ou saisie.</p></a>
+    </nav>
+    <section>
+      <div class="section-head"><h2>Ressortir un disque oublié</h2>
+        <div class="row"><button class="btn btn-sm" type="button" id="re-shuffle" data-icon="shuffle">Autres idées</button><a class="btn btn-sm" href="/journal" data-icon="headphones">Journal</a></div></div>
+      <div class="rediscover" id="rediscover"></div>
+    </section>
+    <section>
+      <div class="card-header section-head"><h2>Derniers ajouts</h2><a class="btn btn-sm" href="/inventory?sort=added&amp;dir=desc">Tout voir</a></div>
+      <div class="shelf" id="recent"></div>
+    </section>
+  </main>
 </body>
 </html>

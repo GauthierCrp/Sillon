@@ -1,5 +1,6 @@
 node_modules
-npm-debug.log
-database/*.db
-public/uploads/*
+database
+public/uploads
+tmp
 .git
+.env

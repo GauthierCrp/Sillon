@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sillon">
+  <link rel="icon" href="/dark_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <title>Mon compte · Sillon</title>
+  <script src="/js/account.js" defer></script>
+</head>
+<body data-page="account">
+  <header id="topbar"></header>
+  <main class="page page-narrow">
+    <div class="page-header"><div><h1>Mon compte</h1><p id="account-sub">Identifiant, mot de passe et apparence.</p></div></div>
+    <div class="banner" id="must-change" hidden><span data-icon="alert"></span><span>Pour sécuriser votre compte, choisissez un nouveau mot de passe avant de continuer.</span></div>
+    <div class="stack">
+      <section class="card">
+        <div class="card-header"><h2 data-icon="key">Changer de mot de passe</h2></div>
+        <form id="pwd-form" class="stack" novalidate>
+          <input type="text" id="pwd-user" autocomplete="username" hidden>
+          <div class="field"><label for="pwd-current">Mot de passe actuel</label><input class="input" id="pwd-current" type="password" autocomplete="current-password" required></div>
+          <div class="grid-2">
+            <div class="field"><label for="pwd-new">Nouveau mot de passe</label><input class="input" id="pwd-new" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+              <div class="meter"><span id="pwd-meter"></span></div><span class="hint" id="pwd-hint">12 caractères minimum. Une phrase de passe est idéale.</span></div>
+            <div class="field"><label for="pwd-confirm">Confirmation</label><input class="input" id="pwd-confirm" type="password" autocomplete="new-password" required></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-primary" type="submit" data-icon="check">Mettre à jour</button></div>
+        </form>
+        <p class="status" id="pwd-status" role="status"></p>
+      </section>
+      <section class="card" id="theme">
+        <div class="card-header"><h2 data-icon="palette">Apparence</h2><span class="chip accent" id="theme-name"></span></div>
+        <p class="muted">Choisissez la couleur d’accent de Sillon. Le choix est enregistré sur votre compte et suit vos appareils.</p>
+        <div class="theme-picker mt" id="theme-picker" role="group" aria-label="Thème de couleur"></div>
+      </section>
+      <section class="card" id="username-card">
+        <div class="card-header"><h2 data-icon="user">Identifiant</h2></div>
+        <form id="name-form" class="grid-2" novalidate>
+          <div class="field"><label for="name-new">Nouvel identifiant</label><input class="input" id="name-new" minlength="3" maxlength="40" autocomplete="off" required></div>
+          <div class="field"><label for="name-pass">Mot de passe actuel</label><input class="input" id="name-pass" type="password" autocomplete="current-password" required></div>
+          <div class="span-2 form-actions"><button class="btn btn-primary" type="submit">Modifier l’identifiant</button></div>
+        </form>
+        <p class="status" id="name-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,403 +1,99 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sillon - Paramètres</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Sillon">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#380d38">
-    <style>
-        body {
-            font-family: 'Nunito', sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('background.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: white;
-            min-height: 100vh;
-        }
-
-        .settings-container {
-            max-width: 700px;
-            margin: 40px auto;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-        }
-
-        .btn-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: white;
-            text-decoration: none;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 10px 20px;
-            border-radius: 30px;
-            backdrop-filter: blur(10px);
-            font-weight: 700;
-            transition: 0.3s;
-            align-self: flex-start;
-        }
-
-        .btn-back:hover { background: rgba(255, 255, 255, 0.2); }
-
-        h1 { text-align: center; letter-spacing: 5px; text-transform: uppercase; margin: 20px 0; }
-
-        .settings-section {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .settings-section h2 {
-            margin-top: 0;
-            color: #dbd8e0;
-            font-size: 1.2rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
-
-        .form-group { margin-bottom: 20px; position: relative; }
-
-        label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.8); }
-
-        input[type="password"], input[type="text"], input[type="file"] {
-            width: 100%;
-            padding: 12px;
-            box-sizing: border-box;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
-            color: white;
-            font-family: inherit;
-        }
-
-        .toggle-eye {
-            position: absolute;
-            right: 15px;
-            top: 38px;
-            cursor: pointer;
-            font-size: 1.2rem;
-            opacity: 0.6;
-            transition: 0.3s;
-        }
-
-        .btn-action {
-            width: 100%;
-            padding: 14px;
-            border-radius: 10px;
-            border: none;
-            font-weight: 800;
-            font-family: 'Nunito', sans-serif;
-            cursor: pointer;
-            text-transform: uppercase;
-            transition: 0.3s;
-        }
-
-        .btn-primary { background:#abaafd; color: #1a1c2c; }
-        .btn-primary:hover { background:#c1c4ef; transform: translateY(-2px); }
-
-        .btn-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
-        .btn-danger:hover { background: #ef4444; color: white; }
-
-        .status-msg { margin-top: 15px; font-size: 0.85rem; text-align: center; min-height: 1.2em; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sillon">
+  <link rel="icon" href="/dark_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <title>Paramètres · Sillon</title>
+  <script src="/js/settings.js" defer></script>
 </head>
-<body>
+<body data-page="settings">
+  <header id="topbar"></header>
+  <main class="page page-narrow">
+    <div class="page-header"><div><h1>Paramètres</h1><p>Administration de Sillon.</p></div></div>
+    <div class="stack">
+      <section class="card" id="users">
+        <div class="card-header"><h2 data-icon="users">Utilisateurs et rôles</h2></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Utilisateur</th><th>Rôle</th><th>Actif</th><th>Dernière connexion</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="users-body"></tbody></table></div>
+        <hr class="divider">
+        <h3>Nouvel utilisateur</h3>
+        <form id="user-create" class="form-grid mt" novalidate>
+          <div class="field"><label for="nu-name">Identifiant</label><input class="input" id="nu-name" required minlength="3" maxlength="40" autocomplete="off" pattern="[A-Za-z0-9_.\-]{3,40}"></div>
+          <div class="field"><label for="nu-role">Rôle</label><select class="select" id="nu-role"><option value="reader">Lecture seule</option><option value="admin">Administrateur</option></select></div>
+          <div class="field full"><label for="nu-pass">Mot de passe provisoire (12 caractères minimum)</label>
+            <div class="row"><input class="input" id="nu-pass" type="text" required minlength="12" maxlength="128" autocomplete="new-password"><button class="btn" type="button" id="nu-gen" data-icon="refresh">Générer</button></div>
+            <span class="hint">L’utilisateur devra le changer à sa première connexion.</span></div>
+          <div class="full form-actions"><button class="btn btn-primary" type="submit" data-icon="plus">Créer l’utilisateur</button></div>
+        </form>
+        <p class="status" id="users-status" role="status"></p>
+      </section>
 
-    <div class="settings-container">
-        <a href="/" class="btn-back">← Retour</a>
-        <h1>Paramètres</h1>
+      <section class="card">
+        <div class="card-header"><h2 data-icon="disc">Discogs</h2><span class="chip" id="token-state">Non configuré</span></div>
+        <form id="token-form" class="stack">
+          <div class="field"><label for="token-input">Personal Access Token</label>
+            <input class="input" id="token-input" type="password" autocomplete="off" placeholder="Collez un nouveau token (discogs.com › Settings › Developers)"></div>
+          <div class="row"><button class="btn btn-primary" type="submit">Enregistrer</button><button class="btn" type="button" id="token-test">Tester la connexion</button></div>
+        </form>
+        <p class="status" id="token-status" role="status"></p>
+        <hr class="divider">
+        <h3>Compléter la collection</h3>
+        <p class="muted mt">Récupère sur Discogs les pochettes et/ou les listes de pistes manquantes (≈ 1 album toutes les 2 à 3 secondes, limite de l’API).</p>
+        <div class="row mt"><label class="switch"><input type="checkbox" id="enrich-covers" checked> Pochettes</label><label class="switch"><input type="checkbox" id="enrich-tracks" checked> Pistes</label>
+          <label class="switch"><input type="checkbox" id="enrich-prices"> Cotes (prix du marché)</label></div>
+        <p class="hint mt">Les cotes de plus de 30 jours sont recalculées. La suggestion de prix par état nécessite d’avoir renseigné vos paramètres vendeur sur Discogs ; sinon, c’est le prix le plus bas en vente qui sert de cote.</p>
+        <div class="row mt"><label for="currency" class="label">Devise des cotes</label>
+          <select class="select" id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option><option>CAD</option><option>AUD</option><option>JPY</option><option>SEK</option></select></div>
+        <div class="progress mt" hidden id="enrich-progress"><span></span></div>
+        <p class="status" id="enrich-status" role="status"></p>
+        <button class="btn btn-brand" type="button" id="enrich-btn" data-icon="refresh">Lancer l’enrichissement</button>
+      </section>
 
-        <section class="settings-section">
-            <h2>💿 Services API Discogs</h2>
-            <div class="form-group">
-                <label>Personal Access Token</label>
-                <input type="password" id="token-input" placeholder="Insérez votre token ici">
-                <span id="togglePassword" class="toggle-eye">👁️</span>
-            </div>
-            <button class="btn-action btn-primary" onclick="saveToken()">Enregistrer le Token</button>
-            <div id="token-status" class="status-msg"></div>
+      <section class="card">
+        <div class="card-header"><h2 data-icon="printer">Export et assurance</h2></div>
+        <p class="muted">Inventaire complet avec états, rangement, prix d’achat et cote Discogs : CSV pour Excel, ou rapport imprimable à enregistrer en PDF.</p>
+        <div class="row mt">
+          <a class="btn btn-primary" href="/api/export/collection.csv" download data-icon="download">Collection (CSV)</a>
+          <a class="btn" href="/api/export/collection.csv?wishlist=true" download data-icon="download">Wishlist (CSV)</a>
+          <a class="btn" href="/report" data-icon="printer">Rapport d’assurance (PDF)</a>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-header"><h2 data-icon="file">Import CSV</h2></div>
+        <p class="muted">Séparateur « ; », ligne d’en-tête ignorée. Colonnes : référence ; artiste ; titre ; label ; format ; année ; état vinyle ; état pochette ; notes.</p>
+        <div class="row mt"><input class="input" type="file" id="csv-file" accept=".csv,text/csv"><button class="btn btn-primary" type="button" id="csv-btn" data-icon="upload">Importer</button></div>
+        <p class="status" id="import-status" role="status"></p>
+      </section>
 
-            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
-            <p style="font-size: 0.85rem; opacity: 0.7;">Scanner les pochettes manquantes une fois le token configuré :</p>
-                        <div id="scan-progress-container" style="display: none; margin: 20px 0;">
-            <div style="width: 100%; background: rgba(255,255,255,0.1); height: 12px; border-radius: 6px; overflow: hidden;">
-                    <div id="scan-bar" style="width: 0%; height: 100%; background: #4ade80; transition: width 0.4s ease;"></div>
-                </div>
-                <p id="scan-status-text" style="font-size: 0.85rem; margin-top: 10px; text-align: center; color: #4ade80;"></p>
-            </div>
-            <button id="scan-btn" class="btn-action btn-primary" onclick="scanLibrary()">Lancer le Scan</button>
-            <div id="scan-status" class="status-msg"></div>
-        </section>
+      <section class="card">
+        <div class="card-header"><h2 data-icon="database">Sauvegarde et restauration</h2></div>
+        <p class="muted">L’archive ZIP contient la base et toutes les images. La restauration conserve les comptes utilisateurs actuels.</p>
+        <div class="row mt">
+          <a class="btn btn-primary" href="/api/settings/backup" download data-icon="download">Télécharger une sauvegarde</a>
+          <button class="btn" type="button" id="restore-btn" data-icon="upload">Restaurer un ZIP…</button>
+          <input type="file" id="restore-file" accept=".zip,application/zip" hidden>
+        </div>
+        <p class="status" id="restore-status" role="status"></p>
+      </section>
 
-        <section class="settings-section">
-            <h2>📥 Importation en masse</h2>
-            <div class="form-group">
-                <label>Fichier CSV</label>
-                <input type="file" id="csv-file" accept=".csv">
-            </div>
-            <button class="btn-action btn-primary" onclick="importCSV()">Importer CSV</button>
-            <div id="import-status" class="status-msg"></div>
-        </section>
-
-        <section class="settings-section">
-            <h2>💾 Sauvegarde de la Collection</h2>
-            <div class="settings-card">
-                <h3>Sauvegarde & Sécurité</h3>
-                <p>Téléchargez une archive complète de votre collection (données + images).</p>
-                <button onclick="generateBackup()" id="btn-backup" class="btn-action btn-primary">
-                    Créer un Backup (.zip)
-                </button>
-                <div id="backup-status" style="margin-top: 10px; font-size: 0.9em; color: #bbb;"></div>
-            </div>
-        </section>
-
-        <section class="settings-section">
-            <h2>🔄 Restauration de Backup</h2>
-                <div class="settings-card" style="margin-top: 20px;">
-                <h3>Restaurer une sauvegarde</h3>
-                <p>Sélectionnez un fichier .zip pour restaurer vos données et images.</p>
-                <input type="file" id="restore-file" accept=".zip" style="display: none;" onchange="handleRestore(this)">
-                <button onclick="document.getElementById('restore-file').click()" class="btn-action btn-primary">
-                    Importer un ZIP
-                </button>
-                <div id="restore-status" style="margin-top: 10px; font-size: 0.9em;"></div>
-            </div>
-        </section>
-
-        <section class="settings-section">
-            <h2>🔑 Sécurité du Compte  </h2>
-                <div class="settings-card">
-                    <h3>Changer les identifiants de Connexion</h3>
-                    <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
-                        <input type="text" id="new-login" placeholder="Nouveau Login" class="settings-input">
-                        <input type="password" id="new-password" placeholder="Nouveau Mot de passe" class="settings-input">
-                        <button onclick="updateAuth()" class="btn-action btn-primary">Mettre à jour les accès</button>
-                    </div>
-                    <div id="auth-status" style="margin-top: 10px; font-size: 0.9em;"></div>
-                </div>
-        </section>
-
-        <section class="settings-section" style="border-color: rgba(239, 68, 68, 0.3);">
-            <h2 style="color: #f87171;">⚠️ Zone de Danger</h2>
-            <p style="font-size: 0.85rem; opacity: 0.7;">Vider définitivement la base de données :</p>
-            <button class="btn-action btn-danger" onclick="resetDatabase()">Réinitialiser la base</button>
-            <div id="reset-status" class="status-msg"></div>
-        </section>
-
+      <section class="card danger-zone">
+        <div class="card-header"><h2 data-icon="alert">Zone de danger</h2></div>
+        <p class="muted">Supprime définitivement tous les albums et toutes les images. Les comptes sont conservés.</p>
+        <button class="btn btn-danger mt" type="button" id="reset-btn" data-icon="trash">Vider la collection</button>
+        <p class="status" id="reset-status" role="status"></p>
+      </section>
     </div>
-
-    <script>
-        // Charger le token au démarrage
-        document.addEventListener('DOMContentLoaded', async () => {
-            try {
-                const res = await fetch('/api/settings/token');
-                const data = await res.json();
-                if (data.token) document.getElementById('token-input').value = data.token;
-            } catch (err) { console.error("Erreur chargement token"); }
-        });
-
-        // Fonctionnalité de l'oeil
-        const togglePassword = document.querySelector('#togglePassword');
-        const tokenInput = document.querySelector('#token-input');
-        togglePassword.addEventListener('click', () => {
-            const type = tokenInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            tokenInput.setAttribute('type', type);
-            togglePassword.innerText = type === 'text' ? '👁️‍🗨️' : '👁️';
-            togglePassword.style.color = type === 'text' ? '#4ade80' : 'white';
-        });
-
-        async function saveToken() {
-            const token = document.getElementById('token-input').value;
-            const status = document.getElementById('token-status');
-            try {
-                const res = await fetch('/api/settings/token', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ token })
-                });
-                if (res.ok) {
-                    status.style.color = "#4ade80";
-                    status.innerText = "✅ Token enregistré avec succès.";
-                }
-            } catch (err) { status.innerText = "❌ Erreur de sauvegarde."; }
-        }
-
-        function scanLibrary() {
-            const btn = document.getElementById('scan-btn');
-            const container = document.getElementById('scan-progress-container');
-            const bar = document.getElementById('scan-bar');
-            const statusText = document.getElementById('scan-status-text');
-
-            btn.disabled = true;
-            container.style.display = 'block';
-            bar.style.width = '0%';
-
-            // On utilise EventSource pour lire le flux SSE du serveur
-            const eventSource = new EventSource('/api/settings/scan-covers');
-
-            eventSource.onmessage = (event) => {
-                const data = JSON.parse(event.data);
-
-                if (data.progress) {
-                    bar.style.width = data.progress + '%';
-                    statusText.innerText = `Scan en cours : ${data.current}/${data.total} (${data.title})`;
-                }
-
-                if (data.success || data.error) {
-                    statusText.innerText = data.success ? "✅ " + data.message : "❌ " + data.error;
-                    eventSource.close(); // Important de fermer la connexion
-                    btn.disabled = false;
-                }
-            };
-
-            eventSource.onerror = () => {
-                statusText.innerText = "❌ Erreur de connexion au serveur.";
-                eventSource.close();
-                btn.disabled = false;
-            };
-        }
-
-        async function resetDatabase() {
-            if (!confirm("Voulez-vous vraiment TOUT supprimer ?")) return;
-            await fetch('/api/settings/reset', { method: 'POST' });
-            location.href = '/settings';
-        }
-
-        //Fonction Import CSV
-        async function importCSV() {
-            const fileInput = document.getElementById('csv-file');
-            const status = document.getElementById('import-status');
-            if (!fileInput.files[0]) return alert("Sélectionnez un fichier.");
-            const formData = new FormData();
-            formData.append('csv_file', fileInput.files[0]);
-            status.innerText = "⏳ Importation...";
-            try {
-                const res = await fetch('/api/settings/import-csv', { method: 'POST', body: formData });
-                if (res.ok) { status.style.color = "#4ade80"; status.innerText = "✅ Terminé !"; }
-            } catch (err) { status.innerText = "❌ Erreur import."; }
-        }
-
-        // Fonction de Génération d'un Backup de Base
-        async function generateBackup() {
-            const btn = document.getElementById('btn-backup');
-            const status = document.getElementById('backup-status');
-            
-            btn.disabled = true;
-            btn.innerText = "Génération en cours...";
-            status.innerText = "Le serveur prépare l'archive, cela peut prendre un moment selon le nombre d'images...";
-
-            try {
-                const response = await fetch('/api/settings/backup');
-                
-                if (response.ok) {
-                    // On récupère le fichier sous forme de "blob"
-                    const blob = await response.blob();
-                    const url = window.URL.createObjectURL(blob);
-                    
-                    // Création d'un lien invisible pour déclencher le téléchargement
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `myvinyl_backup_${new Date().toISOString().split('T')[0]}.zip`;
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                    
-                    status.style.color = "var(--success)";
-                    status.innerText = "Sauvegarde réussie !";
-                } else {
-                    throw new Error('Erreur serveur lors de la création du backup');
-                }
-            } catch (error) {
-                console.error(error);
-                status.style.color = "#ff6b6b";
-                status.innerText = "Erreur lors de la sauvegarde.";
-            } finally {
-                btn.disabled = false;
-                btn.innerText = "Créer un Backup (.zip)";
-            }
-        }
-
-        // Fonction déclenchement du la restauration de Base
-        async function handleRestore(input) {
-            if (!confirm("Attention : Cela écrasera toutes vos données actuelles. Continuer ?")) return;
-
-            const file = input.files[0];
-            const formData = new FormData();
-            formData.append('backup', file);
-
-            const status = document.getElementById('restore-status');
-            status.innerText = "Restauration en cours...";
-            status.style.color = "orange";
-
-            try {
-                const response = await fetch('/api/settings/restore', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                const result = await response.json();
-                if (result.success) {
-                    status.innerText = "Succès ! La page va s'actualiser...";
-                    status.style.color = "var(--success)";
-                    setTimeout(() => location.reload(), 2000);
-                } else {
-                    throw new Error(result.error);
-                }
-            } catch (err) {
-                status.innerText = "Erreur : " + err.message;
-                status.style.color = "#ff6b6b";
-            }
-        }
-
-        //Fonction de remplacement du Login & Mot de passe
-        async function updateAuth() {
-    const login = document.getElementById('new-login').value;
-    const password = document.getElementById('new-password').value;
-    const status = document.getElementById('auth-status');
-
-    if (!login || !password) {
-        alert("Veuillez remplir les deux champs.");
-        return;
-    }
-
-    try {
-        const response = await fetch('/api/settings/update-auth', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ login, password })
-        });
-
-        const result = await response.json();
-        if (result.success) {
-            status.innerText = result.message;
-            status.style.color = "var(--success)";
-            // Optionnel : vider les champs
-            document.getElementById('new-login').value = '';
-            document.getElementById('new-password').value = '';
-        } else {
-            throw new Error(result.error);
-        }
-    } catch (err) {
-        status.innerText = "Erreur : " + err.message;
-        status.style.color = "#ff6b6b";
-    }
-}
-    </script>
+  </main>
 </body>
 </html>

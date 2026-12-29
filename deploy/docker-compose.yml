@@ -1,0 +1,17 @@
+services:
+  sillon:
+    build: .
+    container_name: sillon
+    restart: unless-stopped
+    # Écoute uniquement en local : seul le reverse proxy est exposé sur Internet
+    ports:
+      - "127.0.0.1:3002:3002"
+    environment:
+      NODE_ENV: production
+      SESSION_SECRET: ${SESSION_SECRET}            # openssl rand -hex 48  (dans un fichier .env à côté)
+      PUBLIC_ORIGIN: https://sillon.example.fr     # URL publique exacte
+      TRUST_PROXY: "loopback, uniquelocal"
+      COOKIE_SECURE: "auto"
+    volumes:
+      - ./database:/app/database
+      - ./public/uploads:/app/public/uploads

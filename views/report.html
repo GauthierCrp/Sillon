@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sillon">
+  <link rel="icon" href="/dark_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <title>Rapport d’assurance · Sillon</title>
+  <script src="/js/report.js" defer></script>
+</head>
+<body data-page="report">
+  <header id="topbar"></header>
+  <main class="page">
+    <div class="page-header"><div><h1>Inventaire de la collection</h1><p id="r-sub">Document établi pour l’assurance.</p></div>
+      <div class="page-actions no-print"><a class="btn" href="/settings" data-icon="left">Retour</a>
+        <a class="btn" href="/api/export/collection.csv" download data-icon="download">CSV</a>
+        <button class="btn btn-primary" type="button" id="print-btn" data-icon="printer">Imprimer / PDF</button></div></div>
+    <p class="hint no-print">Astuce : dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ». Décochez « En-têtes et pieds de page » pour un rendu plus propre.</p>
+    <section class="report-meta mt">
+      <div class="stat-tile"><div class="label">Disques</div><div class="value" id="r-count">–</div><div class="sub">dans la collection</div></div>
+      <div class="stat-tile"><div class="label">Valeur estimée</div><div class="value" id="r-value">–</div><div class="sub" id="r-valued">cote Discogs</div></div>
+      <div class="stat-tile"><div class="label">Prix d’achat cumulé</div><div class="value" id="r-purchase">–</div><div class="sub">montants saisis</div></div>
+      <div class="stat-tile"><div class="label">Établi le</div><div class="value" id="r-date">–</div><div class="sub" id="r-owner"></div></div>
+    </section>
+    <div class="card"><div class="table-wrap"><table class="table report-table">
+      <thead><tr><th></th><th>Artiste</th><th>Titre</th><th>Année</th><th>Label / réf.</th><th>Format</th><th>État</th><th>Rangement</th><th class="num">Achat</th><th class="num">Cote</th></tr></thead>
+      <tbody id="r-body"></tbody><tfoot id="r-foot"></tfoot></table></div></div>
+    <p class="hint mt">Cotes indicatives issues du marché Discogs (suggestion par état ou prix le plus bas en vente) à la date indiquée pour chaque disque ; elles ne constituent pas une expertise.</p>
+    <p class="print-only mt">Signature : ______________________</p>
+  </main>
+</body>
+</html>

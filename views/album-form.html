@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sillon">
+  <link rel="icon" href="/dark_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <title>Ajouter un album · Sillon</title>
+  <script src="/js/album-form.js" defer></script>
+</head>
+<body data-page="add">
+  <header id="topbar"></header>
+  <main class="page">
+    <div class="page-header">
+      <div><h1 id="form-title">Ajouter un vinyle</h1><p>Scannez le code-barres ou cherchez sur Discogs : tout se remplit automatiquement, pochette et pistes comprises.</p></div>
+      <div class="page-actions"><a class="btn" id="back-link" href="/inventory" data-icon="left">Retour</a></div>
+    </div>
+    <div class="add-layout">
+      <aside class="card lookup">
+        <div class="card-header"><h2 data-icon="search">Recherche rapide</h2></div>
+        <div class="segmented" role="group" aria-label="Type de recherche">
+          <button type="button" data-mode="barcode" aria-pressed="true">Code-barres</button>
+          <button type="button" data-mode="text" aria-pressed="false">Artiste / titre</button>
+        </div>
+        <form id="lookup-form" class="stack mt">
+          <div class="row">
+            <input class="input" id="lookup-q" inputmode="numeric" placeholder="EAN / UPC (douchette ou saisie)" aria-label="Recherche" autocomplete="off">
+            <button class="btn btn-primary btn-icon" type="submit" aria-label="Chercher" data-icon="search"></button>
+            <button class="btn btn-icon" type="button" id="scan-btn" aria-label="Scanner avec la caméra" title="Scanner avec la caméra" data-icon="camera"></button>
+          </div>
+          <p class="hint" id="lookup-hint">Astuce : une douchette USB/Bluetooth fonctionne directement dans ce champ.</p>
+        </form>
+        <p class="status" id="lookup-status" role="status"></p>
+        <div class="discogs-results" id="lookup-results"></div>
+      </aside>
+
+      <form class="card" id="album-form" novalidate>
+        <input type="hidden" name="cover_remote_url" id="cover_remote_url">
+        <input type="hidden" name="discogs_id" id="discogs_id">
+        <div class="media-row">
+          <div class="field"><span class="label">Pochette</span>
+            <label class="cover-drop" id="cover-drop"><span><span data-icon="image"></span>Glisser ou choisir une image</span><img id="cover-preview" alt="" hidden>
+              <input type="file" name="cover_file" id="cover_file" accept="image/*"></label></div>
+          <div class="field"><span class="label">Macaron (centre du disque)</span>
+            <label class="cover-drop" id="label-drop"><span><span data-icon="disc"></span>Optionnel</span><img id="label-preview" alt="" hidden>
+              <input type="file" name="label_file" id="label_file" accept="image/*"></label></div>
+          <div class="field vinyl-preview-wrap"><label for="vinyl_color">Couleur du vinyle</label>
+            <div class="disc vinyl-preview" id="vinyl-preview"></div>
+            <input class="input" type="color" name="vinyl_color" id="vinyl_color" value="#111111"></div>
+        </div>
+        <hr class="divider">
+        <div class="form-grid">
+          <div class="field"><label for="artist">Artiste *</label><input class="input" name="artist" id="artist" required maxlength="200" placeholder="Ex. Les Rita Mitsouko"></div>
+          <div class="field"><label for="title">Titre de l’album *</label><input class="input" name="title" id="title" required maxlength="300" placeholder="Ex. The No Comprendo"></div>
+          <div class="field"><label for="year">Année</label><input class="input" type="number" name="year" id="year" min="1890" max="2100" placeholder="1986"></div>
+          <div class="field"><label for="style">Style</label><input class="input" name="style" id="style" maxlength="120" list="styles" placeholder="Rock, Jazz, Électro…"><datalist id="styles"></datalist></div>
+          <div class="field"><label for="label">Label</label><input class="input" name="label" id="label" maxlength="200" placeholder="Ex. Virgin"></div>
+          <div class="field"><label for="catalog_id">Référence catalogue</label><input class="input" name="catalog_id" id="catalog_id" maxlength="100" placeholder="Ex. 207 829"></div>
+          <div class="field"><label for="format">Format</label><select class="select" name="format" id="format">
+            <option value="33T">33 tours (LP)</option><option value="45T">45 tours (single)</option><option value="10">10 pouces</option><option value="Double LP">Double LP</option><option value="Coffret">Coffret</option></select></div>
+          <div class="field"><label for="barcode">Code-barres</label><input class="input" name="barcode" id="barcode" inputmode="numeric" maxlength="20"></div>
+          <div class="field"><label for="vinyl_condition">État du vinyle</label><select class="select" name="vinyl_condition" id="vinyl_condition"></select></div>
+          <div class="field"><label for="sleeve_condition">État de la pochette</label><select class="select" name="sleeve_condition" id="sleeve_condition"></select></div>
+          <div class="field"><label for="location">Meuble / étagère</label><input class="input" name="location" id="location" maxlength="80" list="locations" placeholder="Ex. Kallax salon"><datalist id="locations"></datalist></div>
+          <div class="field"><label for="location_slot">Case / position</label><input class="input" name="location_slot" id="location_slot" maxlength="40" placeholder="Ex. B3"></div>
+          <div class="field"><label for="purchase_price">Prix d’achat (€)</label><input class="input" name="purchase_price" id="purchase_price" inputmode="decimal" placeholder="Ex. 18,50"></div>
+          <div class="field"></div>
+          <div class="field full"><label for="artist_sort">Nom de tri (optionnel)</label><input class="input" name="artist_sort" id="artist_sort" maxlength="200" placeholder="Ex. « Bowie, David » pour classer à B"><span class="hint">Laissez vide : les articles (The, Les, L’…) sont ignorés automatiquement.</span></div>
+          <div class="field full"><label for="tracklist">Pistes</label><textarea class="textarea" name="tracklist" id="tracklist" rows="7" placeholder="A1. Titre (3:45)"></textarea></div>
+          <div class="field full"><label for="notes">Notes</label><textarea class="textarea" name="notes" id="notes" rows="3" placeholder="Pressage, provenance, prix…"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <a class="btn btn-ghost" id="cancel-link" href="/inventory">Annuler</a>
+          <button class="btn" type="submit" data-again="1">Ajouter et continuer</button>
+          <button class="btn btn-primary" type="submit" id="submit-btn" data-icon="check">Ajouter à la collection</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <dialog class="modal scanner" id="scanner"><div class="modal-head"><h2>Scanner un code-barres</h2><button class="btn btn-icon btn-sm" type="button" id="scanner-close" aria-label="Fermer" data-icon="x"></button></div>
+    <div class="modal-body"><div class="frame"><video id="scanner-video" playsinline muted></video></div><p class="hint mt">Centrez le code-barres au dos de la pochette.</p></div></dialog>
+</body>
+</html>

@@ -1,228 +1,38 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Sillon">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#380d38">
-    <meta charset="UTF-8">
-    <title>Sillon - Login</title>
-    <style>
-        body {
-            /* Application de Nunito sur tout le corps */
-            font-family: 'Nunito', sans-serif;
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('background.jpg') no-repeat center center fixed;
-            background-size: cover;
-            color: white;
-        }
-
-        .login-card {
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            width: 350px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .logo-container {
-            margin-bottom: 10px;
-        }
-
-        .vinyl-logo {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
-            border-radius: 50%;
-            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
-            animation: spin 6s linear infinite;
-        }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        h2 {
-            font-weight: 800;
-            font-size: 26px;
-            margin: 5px 0 30px 0;
-            letter-spacing: 3px;
-            color: #fff;
-            text-transform: uppercase;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 8px;
-            color: white;
-            box-sizing: border-box;
-            font-family: 'Nunito', sans-serif;
-        }
-
-        button {
-            width: 100%; /* Harmonisation de la largeur */
-            padding: 15px;
-            margin-top: 15px;
-            border-radius: 50px;
-            cursor: pointer;
-            border: 0;
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            font-size: 14px;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 700;
-            transition: all 0.5s ease;
-        }
-
-        button:hover {
-            letter-spacing: 3px;
-            background-color: #5d18dc;
-            color: white;
-            box-shadow: 0px 7px 29px rgba(93, 24, 220, 0.5);
-        }
-
-        /* CORRECTION DU MESSAGE D'ERREUR */
-        .error-message {
-            display: none; /* Masqué par défaut */
-            font-family: 'Nunito', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            margin-top: 20px;
-            color: #ff6b6b; /* Rouge doux pour l'erreur */
-            background: rgba(255, 107, 107, 0.1);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 107, 107, 0.2);
-        }
-
-        /*OPTI SMARTPHONE*/
-
-        @media (max-width: 600px) {
-            /* Conteneur principal centré */
-            .login-container {
-                width: 90% !important;
-                padding: 30px 20px !important;
-                margin: 10vh auto; /* Descend un peu le formulaire pour le pouce */
-            }
-
-            /* Titres plus lisibles */
-            h1 { font-size: 1.8rem; margin-bottom: 25px; }
-
-            /* Inputs : Largeur totale et hauteur confortable */
-            input[type="text"], 
-            input[type="password"],
-            input[type="email"] {
-                width: 100% !important;
-                height: 50px; /* Taille optimale pour le tactile */
-                font-size: 16px !important; /* EMPÊCHE l'iOS de zoomer automatiquement */
-                padding: 0 15px;
-                margin-bottom: 15px;
-                box-sizing: border-box;
-                border-radius: 8px;
-            }
-
-            /* Bouton de connexion massif */
-            .btn-login {
-                width: 100%;
-                height: 50px;
-                font-size: 1.1rem;
-                font-weight: 800;
-                border-radius: 25px; /* Look plus moderne/mobile */
-                margin-top: 10px;
-            }
-        }
-
-        /* TABLETTE (Login) */
-        @media (min-width: 601px) and (max-width: 1024px) {
-            .login-container {
-                width: 60% !important; /* Ne prend pas tout l'écran */
-                max-width: 450px;
-                margin: 15vh auto !important; /* Centré verticalement */
-                padding: 40px !important;
-                border-radius: 20px;
-                background: var(--glass-bg);
-                backdrop-filter: blur(10px);
-                box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-            }
-
-            input[type="text"], 
-            input[type="password"] {
-                height: 48px !important;
-                font-size: 16px !important;
-                margin-bottom: 20px;
-            }
-
-            .btn-login {
-                height: 50px;
-                font-size: 1.1rem;
-                margin-top: 10px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sillon">
+  <link rel="icon" href="/dark_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <title>Connexion · Sillon</title>
+  <script src="/js/login.js" defer></script>
 </head>
-<body>
-    <div class="login-card">
-        <div class="logo-container">
-            <img src="dark_logo.png" alt="Logo MyVinyl" class="vinyl-logo">
-        </div>
-
-        <h2>SILLON</h2>
-        
-        <form id="login-form">
-            <input type="text" id="username" autocorrect="off" autocapitalize="none" placeholder="Utilisateur" required>
-            <input type="password" id="password" placeholder="Mot de passe" required>
-            <button type="submit">Connexion</button>              
-            <div id="error-msg" class="error-message">Identifiants invalides</div>
-        </form>
+<body data-page="login">
+  <main class="auth-page">
+    <div class="card auth-card">
+      <div class="disc logo" aria-hidden="true"></div>
+      <h1>SILLON</h1>
+      <p class="tagline">Domptez votre collection, un microsillon à la fois.</p>
+      <form id="login-form" novalidate>
+        <div class="field"><label for="username">Identifiant</label>
+          <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required autofocus></div>
+        <div class="field"><label for="password">Mot de passe</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn-primary btn-block" type="submit">Connexion</button>
+        <p id="login-error" class="status err" role="alert"></p>
+      </form>
     </div>
-
-    <script>
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
-            e.preventDefault(); // Empêche le rechargement de la page
-
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            const errorMsg = document.getElementById('error-msg');
-
-            try {
-                const response = await fetch('/login', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ username, password })
-                });
-
-                if (response.redirected) {
-                    // Si le serveur répond par une redirection (vers /)
-                    window.location.href = response.url;
-                } else if (response.ok) {
-                    window.location.href = '/';
-                } else {
-                    errorMsg.style.display = 'block';
-                }
-            } catch (err) {
-                console.error("Erreur connexion:", err);
-                errorMsg.style.display = 'block';
-            }
-        });
-    </script>
+  </main>
 </body>
 </html>

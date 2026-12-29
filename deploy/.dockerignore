@@ -1,0 +1,6 @@
+node_modules
+database
+public/uploads
+tmp
+.git
+.env

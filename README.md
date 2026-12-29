@@ -9,7 +9,7 @@
 
 ## 🎸 C'est quoi Sillon ?
 
-Marre des fichiers Excel poussiéreux ou des étagères où l'on ne retrouve jamais rien ? **Sillon** est votre nouveau compagnon de route pour gérer votre audiothèque. Que vous soyez un collectionneur compulsif de vinyles colorés ou un puriste du pressage original, MyVinyl vous permet de cataloguer, visualiser et chérir votre musique avec une interface moderne, fluide et un brin rétro.
+Marre des fichiers Excel poussiéreux ou des étagères où l'on ne retrouve jamais rien ? **Sillon** est votre nouveau compagnon de route pour gérer votre audiothèque. Que vous soyez un collectionneur compulsif de vinyles colorés ou un puriste du pressage original, Sillon vous permet de cataloguer, visualiser et chérir votre musique avec une interface moderne, fluide et un brin rétro.
 
 <img width="1841" height="989" alt="image" src="https://github.com/user-attachments/assets/0670c6cb-78aa-4723-a21a-ab58615eeec3" />
 <img width="1841" height="989" alt="image" src="https://github.com/user-attachments/assets/cfebcb15-b015-41c4-8967-776baadbb072" />
@@ -19,18 +19,19 @@ Marre des fichiers Excel poussiéreux ou des étagères où l'on ne retrouve jam
 
 ## 🚀 Fonctionnalités du Groove
 
-* **🗂️ Gestion de Collection :** Ajoutez vos albums, gérez les labels, les formats et les pressages.
-* **📊 Stats Dashboard :** Visualisez votre collection avec des graphiques élégants (Top artistes, répartition par style, états des disques).
-* **📂 Dossiers Intelligents :** Séparez votre collection réelle de votre **Wishlist** (pour ne plus jamais oublier ce que vous cherchez en brocante).
-* **📸 Gestion des Visuels :** Upload de pochettes et optimisation automatique des images avec Sharp.
-* **🌈 Support Vinyles Colorés :** Identifiez en un coup d'œil vos éditions limitées.
-* **🔐 Accès Sécurisé :** Une page d'authentification robuste pour que vous soyez le seul maître à bord.
-* **💾 Backup & Restore :** Exportez toute votre base de données et vos photos dans un seul fichier ZIP en un clic.
+* **🗂️ Gestion de Collection :** Ajoutez vos albums, gérez les labels, les formats, les pressages et les listes de pistes.
+* **📷 Ajout par code-barres :** Douchette USB, caméra du smartphone ou recherche artiste/titre : pochette, pistes et infos Discogs remplies automatiquement.
+* **🔤 Tri intelligent :** *The Beatles* à B, *Les Rita Mitsouko* à R ; tri par artiste, album, année ou ajout récent, index alphabétique.
+* **💿 Platine 3D :** Feuilletez vos pochettes en 3D (WebGL), le disque sort de sa pochette et tourne à 33⅓ tr/min.
+* **👥 Utilisateurs & rôles :** Administrateur ou Lecture seule, mots de passe hachés, sessions révocables.
+* **📊 Stats Dashboard :** Top artistes, styles, décennies, formats, états des disques.
+* **📂 Wishlist :** Ce que vous cherchez en brocante, transférable en un clic dans la collection.
+* **🌈 Vinyles colorés & macarons :** Couleur du disque et image du macaron affichées partout.
+* **🔄 Enrichissement Discogs :** Récupération en masse des pochettes et pistes manquantes.
+* **💾 Backup & Restore :** Toute la base et les photos dans un seul ZIP.
+* **🔐 Prêt pour Internet :** CSP, CSRF, cookies sécurisés, limitation des connexions — voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
 
-<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/5e040548-c094-4fb5-91db-5afa7611d7f8" /> <img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/0afcf8c2-c8b0-46c3-ac9e-8a37aa420733" />
-
-<img width="1841" height="989" alt="image" src="https://github.com/user-attachments/assets/d52a1185-d842-4ac0-9eb1-d6eec69db2d1" />
-
+**Raccourcis clavier (bibliothèque) :** `/` rechercher · `G` grille · `L` liste · `P` platine 3D · `←` `→` naviguer · `Entrée` ouvrir · `Échap` fermer.
 
 ---
 

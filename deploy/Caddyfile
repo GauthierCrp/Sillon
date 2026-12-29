@@ -1,0 +1,10 @@
+# Caddy obtient et renouvelle le certificat HTTPS automatiquement
+sillon.example.fr {
+    encode zstd gzip
+    request_body {
+        max_size 2GB
+    }
+    reverse_proxy 127.0.0.1:3002 {
+        flush_interval -1        # SSE (enrichissement Discogs)
+    }
+}

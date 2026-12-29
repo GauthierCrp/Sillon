@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sillon">
+  <link rel="icon" href="/dark_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <title>Bibliothèque · Sillon</title>
+  <script src="/js/library.js" defer></script>
+</head>
+<body data-page="library">
+  <header id="topbar"></header>
+  <main class="page">
+    <div class="page-header">
+      <div><h1 id="lib-title">Ma collection<span class="count-badge" id="lib-count">0</span></h1><p id="lib-sub">Toute votre discothèque, triée intelligemment.</p></div>
+      <div class="page-actions"><a class="btn btn-primary" id="add-link" href="/add" data-admin data-icon="plus">Ajouter</a></div>
+    </div>
+    <div class="toolbar" role="search">
+      <div class="input-icon search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input class="input pill-input" id="search" type="search" placeholder="Artiste, album, label, année, piste…" aria-label="Rechercher" autocomplete="off"><kbd>/</kbd></div>
+      <select class="select" id="sort-field" aria-label="Trier par">
+        <option value="artist">Artiste</option><option value="title">Album</option><option value="year">Année</option><option value="added">Ajout récent</option>
+      </select>
+      <button class="btn btn-icon" id="sort-dir" type="button" aria-label="Inverser le sens du tri" title="Inverser le sens du tri"></button>
+      <select class="select" id="filter-style" aria-label="Filtrer par style"><option value="">Tous les styles</option></select>
+      <select class="select" id="filter-location" aria-label="Filtrer par rangement" hidden><option value="">Tous les meubles</option></select>
+      <div class="segmented" role="group" aria-label="Mode d’affichage">
+        <button type="button" data-view="grid" aria-pressed="true" title="Grille (G)"></button>
+        <button type="button" data-view="list" aria-pressed="false" title="Liste (L)"></button>
+        <button type="button" data-view="3d" aria-pressed="false" title="Platine 3D (P)"></button>
+      </div>
+    </div>
+    <div class="library" id="library" aria-live="polite"></div>
+    <nav class="alpha-rail" id="alpha-rail" aria-label="Accès alphabétique"></nav>
+  </main>
+
+  <dialog class="modal album-dialog" id="album-dialog" aria-labelledby="dlg-title">
+    <div class="modal-head">
+      <h2 id="dlg-title">Album</h2>
+      <div class="dialog-nav">
+        <button class="btn btn-icon btn-sm" type="button" id="dlg-prev" aria-label="Album précédent" data-icon="left"></button>
+        <button class="btn btn-icon btn-sm" type="button" id="dlg-next" aria-label="Album suivant" data-icon="right"></button>
+        <button class="btn btn-icon btn-sm" type="button" id="dlg-close" aria-label="Fermer" data-icon="x"></button>
+      </div>
+    </div>
+    <div class="modal-body" id="dlg-body"></div>
+    <div class="modal-foot" id="dlg-foot"></div>
+  </dialog>
+</body>
+</html>

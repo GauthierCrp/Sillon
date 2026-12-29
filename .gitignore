@@ -1,4 +1,15 @@
+# Dépendances
 node_modules/
-database/collection.db
+
+# Données et secrets (jamais dans Git)
+database/
 public/uploads/*
+!public/uploads/.gitkeep
+tmp/
+.env
+.env.*
+
+# Divers
+*.log
+*.zip
 .DS_Store

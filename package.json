@@ -1,25 +1,27 @@
 {
-  "name": "myvinyl",
-  "version": "1.0.0",
-  "description": "",
+  "name": "sillon",
+  "version": "3.1.0",
+  "description": "Sillon - gestionnaire de collection de vinyles",
   "main": "app.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "license": "ISC",
   "dependencies": {
     "archiver": "^7.0.1",
     "axios": "^1.13.4",
     "bcrypt": "^6.0.0",
     "better-sqlite3": "^12.6.2",
+    "chart.js": "4.4.7",
     "csv-parser": "^3.2.0",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
     "multer": "^2.0.2",
     "sharp": "^0.34.5",
+    "three": "0.169.0",
     "unzipper": "^0.12.3"
   }
 }
