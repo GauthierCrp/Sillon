@@ -12,4 +12,5 @@ tmp/
 # Divers
 *.log
 *.zip
-.DS_Store
+.DS_Store*.tar
+*.tar.gz
